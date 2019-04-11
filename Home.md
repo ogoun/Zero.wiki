@@ -11,5 +11,3 @@ Such as:
 * fast binary serializator
 * network channels
 * etc
-
-[ZeroLevel wiki](http://ogoun.dev/wiki/zerolevel/zerolevel.html)
