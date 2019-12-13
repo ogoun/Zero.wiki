@@ -5,8 +5,10 @@ Configuration - simple key-value storage. Key and value represent in string type
 Configuration set - named list of Configuration.
 Every configuration set has default section,
 
-`var config = Configuration.CreateSet();`
-`config.Default.Append("a", "b");`
+```csharp
+var config = Configuration.CreateSet();
+config.Default.Append("a", "b");
+```
 
 ## Sources
 
@@ -15,7 +17,8 @@ By default it is .config files, .ini and command line arguments. Also there is p
 ## Examples
 
 1. Read configuration and configuration set
-` static void Main(string[] args)
+```csharp
+static void Main(string[] args)
         {
             // Read from app.config, web.config or custom xml config file
             var app_web_config = Configuration.ReadFromApplicationConfig();
@@ -27,9 +30,10 @@ By default it is .config files, .ini and command line arguments. Also there is p
             var args_config = Configuration.ReadFromCommandLine(args);
             // Read from presave binary format
             var config_set = Configuration.ReadBinary(new MemoryStreamReader(File.ReadAllBytes("config.bin")));
-        }`
-
+        }
+```
 2. Manually created config
+```csharp
             var config = Configuration.CreateSet();
             config.Default.Append("ServiceName", "MyService");
             config.Default.Append("ServiceKey", "service.key");
@@ -39,15 +43,22 @@ By default it is .config files, .ini and command line arguments. Also there is p
             config.Default.Append("StorageFolder", @"D:\DataSets\");
             // Save as default app configuration
             Configuration.Save(config);
+```
 
 ## Default application configuration
 To save config as default application config:
-`Configuration.Save(config);`
+```csharp
+Configuration.Save(config);
+```
 
 To read default application config:
-`Configuration.DefaultSet`
-`Configuration.Default`, - it is short write Configuration.DefaultSet.Default
-
+```csharp
+var configSet = Configuration.DefaultSet;
+// or get default section
+var config = Configuration.Default;
+// it is short write of
+var _config = Configuration.DefaultSet.Default;
+```
 
 ## Bind configuration to object
 
