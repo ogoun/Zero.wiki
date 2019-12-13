@@ -106,7 +106,10 @@ Load configuration from ini file and bind to AppConfig
 ``` csharp
 static void Main(string[] args)
         {
+            // load config and map to class
             var config = Configuration.ReadSetFromIniFile("config.ini").Bind<AppConfig>();
+
+            // lets show result
             Console.WriteLine(config.Url);
             Console.WriteLine(config.BatchSize);
             Console.WriteLine("Ports");
