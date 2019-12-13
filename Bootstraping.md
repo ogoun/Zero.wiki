@@ -40,3 +40,20 @@ if (Environment.UserInteractive)
     se?.WaitWhileStatus(ZeroServiceStatus.Running);
 }
 ```
+
+Service start class example
+``` csharp
+public class MyService
+        : BaseZeroService
+    {
+        protected override void StartAction()
+        {
+            throw new NotImplementedException();
+        }
+
+        protected override void StopAction()
+        {
+            throw new NotImplementedException();
+        }
+    }
+```
